@@ -1,0 +1,80 @@
+/* Written from DESIGN.md by scripts/design-tokens.ts. Do not edit. */
+:root {
+  color-scheme: light;
+  --c-paper: #FFFFFF;
+  --c-ink: #2B1810;
+  --c-soft: #66534A;
+  --c-line: #DCD6D2;
+  --c-side: #F2F3F3;
+  --c-rail: #2B1810;
+  --c-on-rail: #FBEFE6;
+  --c-rail-soft: #D3BDB0;
+  --c-rail-act: #4A2F23;
+  --c-on-rail-act: #FFFFFF;
+  --c-apricot: #FFD5B3;
+  --c-on-apricot: #2B1810;
+  --c-milk: #FFF1E5;
+  --c-done: #2B1810;
+  --c-on-done: #FBEFE6;
+  --c-btn: #2B1810;
+  --c-on-btn: #FFFFFF;
+  --c-focus: #B0470F;
+  --f-head: "Rethink Sans", system-ui, sans-serif;
+  --f-body: "Rethink Sans", system-ui, sans-serif;
+  --fs-note: 0.875rem;
+  --fs-small: 0.9375rem;
+  --fs-body: 1.0625rem;
+  --fs-lead: 1.125rem;
+  --fs-head: 1.25rem;
+  --fs-title: 1.5625rem;
+  --fs-mark: 1.6875rem;
+  --r-tag: 4px;
+  --r-nav: 8px;
+  --r-control: 10px;
+  --r-card: 14px;
+  --r-round: 50%;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-paper: #1B1310;
+  --c-ink: #F7EDE6;
+  --c-soft: #C9B5A9;
+  --c-line: #4B3A31;
+  --c-side: #261B16;
+  --c-rail: #0F0907;
+  --c-on-rail: #FBEFE6;
+  --c-rail-soft: #D3BDB0;
+  --c-rail-act: #3A261D;
+  --c-on-rail-act: #FFFFFF;
+  --c-apricot: #F2B07C;
+  --c-on-apricot: #2B1810;
+  --c-milk: #3A2417;
+  --c-done: #F7EDE6;
+  --c-on-done: #2B1810;
+  --c-btn: #F7EDE6;
+  --c-on-btn: #2B1810;
+  --c-focus: #FFB27A;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --c-paper: #1B1310;
+  --c-ink: #F7EDE6;
+  --c-soft: #C9B5A9;
+  --c-line: #4B3A31;
+  --c-side: #261B16;
+  --c-rail: #0F0907;
+  --c-on-rail: #FBEFE6;
+  --c-rail-soft: #D3BDB0;
+  --c-rail-act: #3A261D;
+  --c-on-rail-act: #FFFFFF;
+  --c-apricot: #F2B07C;
+  --c-on-apricot: #2B1810;
+  --c-milk: #3A2417;
+  --c-done: #F7EDE6;
+  --c-on-done: #2B1810;
+  --c-btn: #F7EDE6;
+  --c-on-btn: #2B1810;
+  --c-focus: #FFB27A;
+}
+}

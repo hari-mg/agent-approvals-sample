@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env*
+review-shots/
+results/raw/
+test-results/
+.release-check/

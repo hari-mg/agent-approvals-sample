@@ -1,0 +1,119 @@
+{
+ "_note": "Sample project, made-up data. Written by e2e/shots.spec.ts (npm run shots). One entry per picture; `use` marks the two made for the site, which no feature shows; `dark` is the same picture in the dark theme.",
+ "shots": [
+  {
+   "file": "docs/shots/hero.png",
+   "use": "hero",
+   "alt": "The demo's desk: a customer's ticket about a wrong invoice and a new address. The credit is approved and the invoice total has changed; the new address waits with Approve, Send back and Reject, and the reply goes last.",
+   "dark": "docs/shots/hero-dark.png"
+  },
+  {
+   "file": "docs/shots/home.png",
+   "use": "home",
+   "alt": "One change is approved and done; the next, a new delivery address, waits with the old and the new address side by side and three buttons: Approve, Send back, Reject.",
+   "dark": "docs/shots/home-dark.png"
+  },
+  {
+   "file": "docs/shots/approval.png",
+   "feature": "approval",
+   "alt": "A prepared credit of US$18.50: the invoice total now and if you approve, the customer's own words, the invoice line and the shop's rule, above the buttons Approve, Send back and Reject.",
+   "dark": "docs/shots/approval-dark.png"
+  },
+  {
+   "file": "docs/shots/one-page.png",
+   "feature": "one-page",
+   "alt": "The three changes one ticket needs, on one page: the refund and the new address are approved, each with what it was before, and the invoice credit waits with its total now and if you approve, above the buttons.",
+   "dark": "docs/shots/one-page-dark.png"
+  },
+  {
+   "file": "docs/shots/send-back.png",
+   "feature": "send-back",
+   "alt": "A refund being sent back: under “What should the agent change?” the person has written “Say which case was crushed, so the warehouse can check it.”",
+   "dark": "docs/shots/send-back-dark.png"
+  },
+  {
+   "file": "docs/shots/moved.png",
+   "feature": "moved",
+   "alt": "A new address marked out of date because the order has shipped: nothing was done, and the agent has written a new reply that says so.",
+   "dark": "docs/shots/moved-dark.png"
+  },
+  {
+   "file": "docs/shots/rules.png",
+   "feature": "rules",
+   "alt": "Two lines of the log, each a refund refused by a rule before anyone was asked: food is never refunded for a change of mind, and refunds end 30 days after delivery.",
+   "dark": "docs/shots/rules-dark.png"
+  },
+  {
+   "file": "docs/shots/warnings.png",
+   "feature": "warnings",
+   "alt": "A refund of US$270.00 with two warnings in solid labels above the amounts. None of its three buttons is highlighted.",
+   "dark": "docs/shots/warnings-dark.png"
+  },
+  {
+   "file": "docs/shots/scope.png",
+   "feature": "scope",
+   "alt": "Two lines of the log: an app on one café's ticket looks up that café's order, then is refused the order of another café.",
+   "dark": "docs/shots/scope-dark.png"
+  },
+  {
+   "file": "docs/shots/log.png",
+   "feature": "log",
+   "alt": "The log of one ticket, newest first: what was approved, with the time and who did it, above what the agent asked for and read, and buttons to download it.",
+   "dark": "docs/shots/log-dark.png"
+  },
+  {
+   "file": "docs/shots/mcp.png",
+   "feature": "mcp",
+   "alt": "Connect your own Claude: an address to copy and the steps to add it in Claude, with the line that Claude can read and ask but only a person can approve.",
+   "dark": "docs/shots/mcp-dark.png"
+  },
+  {
+   "file": "docs/shots/allow.png",
+   "feature": "allow",
+   "alt": "The Allow page: an app that says it is Claude asks to read this demo desk and ask for changes, with what it can and can't do, and the buttons Allow and Don't allow.",
+   "dark": "docs/shots/allow-dark.png"
+  },
+  {
+   "file": "docs/shots/cost.png",
+   "feature": "cost",
+   "alt": "Live tasks are paused for today, with when they restart, and a line that recorded tickets still work.",
+   "dark": "docs/shots/cost-dark.png"
+  },
+  {
+   "file": "docs/shots/failure.png",
+   "feature": "failure",
+   "alt": "The agent couldn't finish a ticket: nothing was changed, and the person can try again or leave it for a person.",
+   "dark": "docs/shots/failure-dark.png"
+  },
+  {
+   "file": "docs/shots/swap.png",
+   "feature": "swap",
+   "alt": "What a ticket costs on two models run through the same app: Claude Sonnet 5.6 and Gemma 4 26B.",
+   "dark": "docs/shots/swap-dark.png"
+  },
+  {
+   "file": "docs/shots/phone.png",
+   "feature": "phone",
+   "alt": "The same credit on a phone: the total now and if you approve, the evidence, and the three buttons within reach of a thumb.",
+   "dark": "docs/shots/phone-dark.png"
+  },
+  {
+   "file": "docs/shots/tested.png",
+   "feature": "tested",
+   "alt": "The Test report's scores for Claude Sonnet 5.6 and for Gemma 4 26B, the small free model in the demo, on tickets neither had seen.",
+   "dark": "docs/shots/tested-dark.png"
+  },
+  {
+   "file": "docs/shots/alerts.png",
+   "feature": "alerts",
+   "alt": "What this demo limits and leaves out. Not in this demo: alerting your team when a change waits. In a real set-up it goes to Slack or your own system.",
+   "dark": "docs/shots/alerts-dark.png"
+  },
+  {
+   "file": "docs/shots/email.png",
+   "feature": "email",
+   "alt": "A finished ticket: two changes and the reply approved. The demo sends no email.",
+   "dark": "docs/shots/email-dark.png"
+  }
+ ]
+}

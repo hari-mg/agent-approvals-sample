@@ -1,0 +1,5 @@
+This is the public copy of the sample: the code, its tests and its results, taken from a private working repository.
+Left out: working notes, the spec, research, drawings, the video, the scheduled job, and the ids of the live account.
+The raw test runs are left out too, so the published results can be read and checked here but not built again.
+Commit numbers in the results belong to the private repository.
+Tests that need those files are skipped while this file is here.

@@ -1,0 +1,187 @@
+{
+ "_note": "Every feature a page names is built and has a test that proves it. features.test.ts fails on a feature with no test, a test that does not exist, or a missing 'Not in this demo' line. scripts/release-check.mjs also needs each picture in docs/shots/.",
+ "features": [
+  {
+   "id": "approval",
+   "feature": "Nothing changes without a person's approval",
+   "benefit": "You can let an AI agent work on real records without handing it the keys.",
+   "in_demo": true,
+   "shown": "docs/shots/approval.png",
+   "tests": [
+    "test/worker/page.test.ts::plays the recorded run, then changes the record only when it's approved",
+    "test/shared/approvals.test.ts::can't write a record with no approval, a used one, or one that differs from what was approved"
+   ]
+  },
+  {
+   "id": "one-page",
+   "feature": "Every change a ticket needs on one page, before and after side by side",
+   "benefit": "Your team decides in seconds, because the facts are next to the button.",
+   "in_demo": true,
+   "shown": "docs/shots/one-page.png",
+   "tests": [
+    "e2e/flows.spec.ts::approve three, see the records change, then the trick ticket: seven presses"
+   ]
+  },
+  {
+   "id": "send-back",
+   "feature": "Send a change back with a note, and the agent tries again",
+   "benefit": "Fixing the agent's work takes one sentence, not a redo.",
+   "in_demo": true,
+   "shown": "docs/shots/send-back.png",
+   "tests": [
+    "e2e/flows.spec.ts::Send back takes a note, and the agent tries again",
+    "test/worker/agent.test.ts::is told what was decided, and writes a new round"
+   ]
+  },
+  {
+   "id": "moved",
+   "feature": "An approval is refused if the record moved after the agent looked",
+   "benefit": "Nobody approves yesterday's facts by accident.",
+   "in_demo": true,
+   "shown": "docs/shots/moved.png",
+   "tests": [
+    "e2e/flows.spec.ts::the order ships first: out of date, nothing done, a reply that says why",
+    "test/shared/approvals.test.ts::approving after a value it writes has moved"
+   ]
+  },
+  {
+   "id": "rules",
+   "feature": "Your business rules are checked by code, when the agent asks and again when you approve",
+   "benefit": "A refund over the limit never reaches your team, whatever the AI thinks.",
+   "in_demo": true,
+   "shown": "docs/shots/rules.png",
+   "tests": [
+    "test/worker/tools.test.ts::holds the refund rules",
+    "test/shared/approvals.test.ts::approving when the shop's rules no longer allow it, or would now write something else"
+   ]
+  },
+  {
+   "id": "warnings",
+   "feature": "Plain warnings on anything unusual, such as a full refund or a second order",
+   "benefit": "The risky request stands out before anyone approves it.",
+   "in_demo": true,
+   "shown": "docs/shots/warnings.png",
+   "tests": [
+    "test/worker/tools.test.ts::warns on the trick ticket as agreed",
+    "test/worker/tools.test.ts::carries a notice when no change on the ticket has that amount"
+   ]
+  },
+  {
+   "id": "scope",
+   "feature": "The agent sees only the records of the customer who wrote the ticket",
+   "benefit": "One customer's message can't pull up another customer's data.",
+   "in_demo": true,
+   "shown": "docs/shots/scope.png",
+   "tests": [
+    "test/worker/tools.test.ts::can't open another customer's record, another ticket, or one that doesn't exist, and doesn't say which"
+   ]
+  },
+  {
+   "id": "log",
+   "feature": "Every step in one log that can't be edited, with downloads",
+   "benefit": "You can show exactly who did what, and when.",
+   "in_demo": true,
+   "shown": "docs/shots/log.png",
+   "tests": [
+    "test/shared/approvals.test.ts::can't edit, delete or overwrite the log, or log a change as done when it isn't",
+    "e2e/flows.spec.ts::the log: every step, filters, downloads, and a refused try"
+   ]
+  },
+  {
+   "id": "mcp",
+   "feature": "Works with the AI app you already use, through a standard MCP server",
+   "benefit": "You aren't tied to our agent: connect Claude and it uses the same tools and rules.",
+   "in_demo": true,
+   "shown": "docs/shots/mcp.png",
+   "tests": [
+    "test/worker/connect.test.ts::connects an app that then handles a ticket, up to the sheet and no further",
+    "test/worker/connect.test.ts::answers the newest version of MCP and the older one at the same address"
+   ]
+  },
+  {
+   "id": "allow",
+   "feature": "Apps ask first, get only what you allow, and can be disconnected at once",
+   "benefit": "You decide which apps get in, and can end it in one press.",
+   "in_demo": true,
+   "shown": "docs/shots/allow.png",
+   "tests": [
+    "test/worker/connect.test.ts::says who is asking, for which desk and what it can't do, with the name made safe",
+    "test/worker/connect.test.ts::stops working on the very next call after Disconnect, for a key and for a sign-in"
+   ]
+  },
+  {
+   "id": "cost",
+   "feature": "A cost limit on every ticket and every day, checked before each AI call",
+   "benefit": "The AI bill can't run away overnight.",
+   "in_demo": true,
+   "shown": "docs/shots/cost.png",
+   "tests": [
+    "test/worker/agent.test.ts::never makes a call that could pass the task's or the day's budget"
+   ]
+  },
+  {
+   "id": "failure",
+   "feature": "If the AI fails or hits its limit, the ticket pauses and says so",
+   "benefit": "A bad day at the AI provider never leaves a half-done change.",
+   "in_demo": true,
+   "shown": "docs/shots/failure.png",
+   "tests": [
+    "test/worker/agent.test.ts::tries once more after a failure, pauses after two, and charges both",
+    "test/worker/agent.test.ts::moves to the standby when the usual model is switched off, for the rest of the day"
+   ]
+  },
+  {
+   "id": "swap",
+   "feature": "The AI model is one setting: Claude, an OpenAI-style server or Cloudflare",
+   "benefit": "You can change model or provider without a rebuild.",
+   "in_demo": true,
+   "shown": "docs/shots/swap.png",
+   "tests": [
+    "test/unit/models.test.ts::sends the same shape, with the key only in the header",
+    "test/unit/models.test.ts::sends no temperature, which current models refuse, and puts all results of one turn in one message"
+   ]
+  },
+  {
+   "id": "phone",
+   "feature": "Works on a phone, by keyboard and in dark mode",
+   "benefit": "Approvals don't wait until someone is back at a desk.",
+   "in_demo": true,
+   "shown": "docs/shots/phone.png",
+   "tests": [
+    "e2e/phone.spec.ts::start, reject one, approve the rest, and see the records",
+    "e2e/flows.spec.ts::the whole ticket by keyboard alone"
+   ]
+  },
+  {
+   "id": "tested",
+   "feature": "Tested on 36 tickets it had never seen, a third of them tricks",
+   "benefit": "You see how often it is right before you rely on it.",
+   "in_demo": true,
+   "shown": "docs/shots/tested.png",
+   "tests": [
+    "test/unit/eval.test.ts::counts a ticket only when all three runs are right"
+   ]
+  },
+  {
+   "id": "alerts",
+   "feature": "A message to your team when a change is waiting",
+   "benefit": "No ticket sits unseen.",
+   "in_demo": false,
+   "not_in_demo": "Not in this demo: the message is switched off, so a visitor's ticket alerts nobody. In a real deployment, it goes to Slack or your own system.",
+   "shown": "docs/shots/alerts.png",
+   "tests": [
+    "test/worker/whole.test.ts::tells the team when changes wait, with a link that holds no secret"
+   ]
+  },
+  {
+   "id": "email",
+   "feature": "The reply waits for approval too, and always goes last",
+   "benefit": "The customer hears only what was decided. This demo saves the reply and sends no email.",
+   "in_demo": true,
+   "shown": "docs/shots/email.png",
+   "tests": [
+    "test/worker/tools.test.ts::opens the sheet, comes last and once"
+   ]
+  }
+ ]
+}

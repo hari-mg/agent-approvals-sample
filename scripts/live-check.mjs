@@ -1,0 +1,30 @@
+// node scripts/live-check.mjs https://agent-approvals.hariharanmohan.com : the live site end to end, as a visitor and as an app. Run after each deploy.
+// It uses one recorded task, one app task and about 200 of one visitor's 1,500 database writes for the day. It never prints the key it makes.
+const SITE = process.argv[2]; let cookie = "", bad = 0; const times = [];
+const say = (ok, what, more = "") => { if (!ok) bad++; console.log(`${ok ? "ok   " : "WRONG"} ${what} ${more}`); };
+const hit = async (path, o = {}) => { const t = Date.now(), r = await fetch(SITE + path, { redirect: "manual", ...o, headers: { ...(cookie ? { cookie } : {}), ...o.headers } }); const text = await r.text(); times.push([path.split("?")[0], Date.now() - t, r.headers.get("server-timing"), r.headers.get("cf-placement")]);
+  const c = r.headers.get("set-cookie"); if (c) cookie = c.split(";")[0]; let body = null; try { body = JSON.parse(text); } catch {} return { status: r.status, h: r.headers, text, body }; };
+const post = (p, b = {}, h = {}) => hit(p, { method: "POST", body: JSON.stringify(b), headers: { origin: SITE, "content-type": "application/json", ...h } });
+for (const p of ["/", "/tickets", "/records", "/log", "/connect", "/report", "/how", "/own", "/app.js", "/app.css", "/fonts/rethink-sans.woff2", "/results/report.json"]) { const r = await hit(p); say(r.status === 200, p, `${r.status} ${r.h.get("content-type")}`); if (/text\/html/.test(r.h.get("content-type") ?? "")) say(!/<script[^>]+src="https?:/.test(r.text), `${p} loads nothing from another site`); if (p === "/") say(/default-src 'none'/.test(r.h.get("content-security-policy") ?? "") && !!r.h.get("strict-transport-security"), "security headers on /"); }
+say((await hit("/nothing")).status === 404, "a wrong address is 404");
+const find = (b, about) => b.tasks.findLast((t) => t.about === about);
+const run = async (ticket) => { let r = await post("/api/start", { ticket, live: false }); if (r.status !== 200) { say(false, `start ${ticket}`, r.text.slice(0, 200)); return null; } for (let i = 0; i < 25 && find(r.body, ticket)?.state === "working"; i++) r = await post("/api/step", { task: find(r.body, ticket).id }); return find(r.body, ticket); };
+let t = await run("T-101"); say(t?.state === "waiting", "recorded T-101 stops and waits", `${t?.state}, ${t?.changes.length} changes`);
+const first = t.changes.find((c) => c.state === "waiting" && !c.isReply) ?? t.changes[0];
+const key = (await post("/api/key")).body?.key; say(/^saucerby_/.test(key ?? ""), "a backup key is made");
+const asApp = await post("/api/decide", { change: first.id, decision: "approve", note: "" }, { authorization: `Bearer ${key}` }); say(asApp.status === 403, "the app's key can't approve", asApp.text.slice(0, 90));
+const other = await post("/api/decide", { change: first.id, decision: "approve", note: "" }, { origin: "https://evil.example" }); say(other.status === 403, "another site can't approve");
+let d = (await hit("/api/desk")).body; say(find(d, "T-101").changes.find((c) => c.id === first.id).state === "waiting", "the change still waits after both");
+const mine = cookie; cookie = ""; const strange = await post("/api/decide", { change: first.id, decision: "approve", note: "" }); say(strange.status >= 400, "another browser can't approve", String(strange.status)); cookie = mine;
+for (let i = 0; i < 8; i++) { t = find((await hit("/api/desk")).body, "T-101"); const c = t.changes.find((x) => x.state === "waiting" && !x.isReply) ?? t.changes.find((x) => x.state === "waiting"); if (!c) { if (t.state === "working") { await post("/api/step", { task: t.id }); continue; } break; } const r = await post("/api/decide", { change: c.id, decision: "approve", note: "" }); say(r.status === 200, `approve ${c.tool ?? c.say ?? ""}`, r.body?.done ?? r.text.slice(0, 120)); }
+say(find((await hit("/api/desk")).body, "T-101").state === "finished", "T-101 finishes after the person approves");
+const log = (await hit("/api/log")).body.rows; say(log.some((r) => r.what === "decision_refused"), "the log holds the refusals", `${log.length} lines`);
+// MCP
+const rpc = async (method, params = {}, h = { authorization: `Bearer ${key}` }) => { const r = await hit("/mcp", { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-protocol-version": "2025-06-18", ...h }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }); const line = r.text.split("\n").find((l) => l.startsWith("data: {")); return { status: r.status, h: r.h, j: r.body ?? (line ? JSON.parse(line.slice(6)) : null), text: r.text }; };
+const no = await rpc("tools/list", {}, {}); say(no.status === 401 && /resource_metadata/.test(no.h.get("www-authenticate") ?? ""), "/mcp without sign-in is refused and says where to sign in", no.h.get("www-authenticate") ?? "");
+const init = await rpc("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "live check", version: "1" } }); say(!!init.j?.result?.serverInfo, "/mcp initialize", JSON.stringify(init.j?.result?.serverInfo ?? init.text.slice(0, 200)));
+const list = await rpc("tools/list"); const names = (list.j?.result?.tools ?? []).map((x) => x.name); say(names.length > 5 && !names.some((n) => /approve|decide/.test(n)), "/mcp tools, none that approves", names.join(", "));
+const st = await rpc("tools/call", { name: "start_task", arguments: { ticket_id: "T-107" } }); say(!st.j?.result?.isError && st.j?.result, "/mcp start_task", (st.j?.result?.content?.[0]?.text ?? st.text).slice(0, 120));
+say((await rpc("tools/list", {}, { authorization: `Bearer ${key}`, origin: "https://evil.example" })).status === 403, "/mcp refuses a web page of another site");
+for (const p of ["/.well-known/oauth-protected-resource/mcp", "/.well-known/oauth-authorization-server"]) { const r = await hit(p); say(r.status === 200, p, JSON.stringify(r.body).slice(0, 300)); }
+console.log("\npath, ms, queries, placement"); for (const x of times.filter(([p]) => /api|mcp|^\/$/.test(p))) console.log(x.join("  ")); console.log(bad ? `\n${bad} WRONG` : "\nall ok"); process.exit(bad ? 1 : 0);

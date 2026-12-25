@@ -1,0 +1,35 @@
+{
+  "name": "agent-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Sample project with made-up data: an AI agent that uses business tools through its own MCP server, and waits for a person's approval before anything changes.",
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.5.0",
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@cloudflare/vitest-plugin": "1.11.3",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@playwright/test": "1.66.0",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.176.2"
+  },
+  "scripts": {
+    "types": "wrangler types --strict-vars=false",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:worker": "vitest run --project worker",
+    "test:e2e": "playwright test",
+    "shots": "SHOTS=1 npm run test:e2e",
+    "check:release": "node scripts/check-release.mjs",
+    "deploy": "wrangler deploy --env production",
+    "e2e:model": "node e2e/model-server.mjs",
+    "e2e:server": "rm -rf .wrangler/e2e-$E2E_PORT && wrangler d1 migrations apply agent-mcp-local --local --persist-to .wrangler/e2e-$E2E_PORT && wrangler dev --ip 127.0.0.1 --port $E2E_PORT --inspector-port 0 --persist-to .wrangler/e2e-$E2E_PORT --var SITE:http://localhost:$E2E_PORT --var CHAT_PROVIDER:openai-compatible --var CHAT_BASE_URL:http://127.0.0.1:$E2E_MODEL/v1 --var CHAT_STANDBY_MODEL: --var VISITOR_SECRET:test-only-visitor --var CHECK_KEY:test-only-check --var DEMO_DAILY_NEURONS:1000000 --var DAILY_ROWS_WRITTEN:10000000 --var VISITOR_ROWS_WRITTEN:10000000 --var REGISTRATIONS_PER_DAY:100000 --show-interactive-dev-session=false"
+  }
+}

@@ -1,0 +1,93 @@
+// AI agent that waits for your approval (sample project, made-up data).
+// The top level is the local copy: its ids are placeholders and it has no model binding, so no test can reach the account.
+// The live demo is `env.production` below (`npm run deploy`). test/unit/live-settings.test.ts holds the two together.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agent-mcp-local",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-26",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Off on purpose: Cloudflare's request logs hold internet addresses, and the page says we never store them.
+  "observability": { "enabled": false },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/*", "!/fonts/*", "!/app.js", "!/theme.js", "!/app.css", "!/tokens.css", "!/results/*"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "agent-mcp-local", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "00000000000000000000000000000000" }],
+  // Every limit is config, never a constant in code.
+  "vars": {
+    "SITE": "http://localhost:8787",
+    "CHAT_PROVIDER": "workers-ai",
+    "CHAT_MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "CHAT_STANDBY_MODEL": "@cf/zai-org/glm-4.7-flash",
+    "TOOLS_VIA": "mcp",
+    "DEMO_DAILY_NEURONS": "1500",
+    "CHECK_RESERVE_NEURONS": "150",
+    "LIVE_START_NEURONS": "120",
+    "TASK_NEURONS": "250",
+    "TASK_CALLS_FIRST_ROUND": "10",
+    "TASK_CALLS_EXTRA_ROUND": "6",
+    "TASK_TOOL_CALLS": "20",
+    "TASK_CHANGES_PER_ROUND": "5",
+    "TASK_EXTRA_ROUNDS": "2",
+    "CALL_MAX_OUTPUT_TOKENS": "700",
+    "VISITOR_LIVE_TASKS": "2",
+    "VISITOR_LIVE_GIVEN_BACK": "1",
+    "VISITOR_RECORDED_TASKS": "10",
+    "OWN_TICKET_CHARS": "400",
+    "APP_CALLS_PER_HOUR": "60",
+    "APPS_PER_DESK": "5",
+    "SIGN_INS_PER_DAY": "300",
+    "VISITOR_SIGN_INS": "60",
+    "DAILY_ROWS_WRITTEN": "20000",
+    "VISITOR_ROWS_WRITTEN": "1500",
+    "DESK_HOURS": "24",
+    "CHANGE_HOURS": "24",
+    "QUIET_MINUTES": "10"
+  },
+  // Vars and bindings are not passed down to an environment, so every limit stands here again.
+  "env": {
+    "production": {
+      "name": "agent-approvals",
+      "routes": [{ "pattern": "agent-approvals.hariharanmohan.com", "custom_domain": true }],
+      // The database is in eastern North America, near Claude's servers and most of the visitors we expect. The Worker runs beside it, so its many small queries stay short.
+      "placement": { "region": "aws:us-east-1" },
+      "ai": { "binding": "AI" },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "agent-approvals", "database_id": "<your D1 database id>", "migrations_dir": "migrations" }
+      ],
+      "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "<your KV store id>" }],
+      "vars": {
+        "SITE": "https://agent-approvals.hariharanmohan.com",
+        "CHAT_PROVIDER": "workers-ai",
+        "CHAT_MODEL": "@cf/google/gemma-4-26b-a4b-it",
+        "CHAT_STANDBY_MODEL": "@cf/zai-org/glm-4.7-flash",
+        "TOOLS_VIA": "mcp",
+        "DEMO_DAILY_NEURONS": "1500",
+        "CHECK_RESERVE_NEURONS": "150",
+        "LIVE_START_NEURONS": "120",
+        "TASK_NEURONS": "250",
+        "TASK_CALLS_FIRST_ROUND": "10",
+        "TASK_CALLS_EXTRA_ROUND": "6",
+        "TASK_TOOL_CALLS": "20",
+        "TASK_CHANGES_PER_ROUND": "5",
+        "TASK_EXTRA_ROUNDS": "2",
+        "CALL_MAX_OUTPUT_TOKENS": "700",
+        "VISITOR_LIVE_TASKS": "2",
+        "VISITOR_LIVE_GIVEN_BACK": "1",
+        "VISITOR_RECORDED_TASKS": "10",
+        "OWN_TICKET_CHARS": "400",
+        "APP_CALLS_PER_HOUR": "60",
+        "APPS_PER_DESK": "5",
+        "SIGN_INS_PER_DAY": "300",
+        "VISITOR_SIGN_INS": "60",
+        "DAILY_ROWS_WRITTEN": "20000",
+        "VISITOR_ROWS_WRITTEN": "1500",
+        "DESK_HOURS": "24",
+        "CHANGE_HOURS": "24",
+        "QUIET_MINUTES": "10"
+      }
+    }
+  }
+}
